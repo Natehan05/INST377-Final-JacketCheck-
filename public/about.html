@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About · Jacket Check</title>
+  <link rel="icon" href="/img/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Instrument+Sans:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Jacket Check</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/weather.html">Weather</a>
+      <a href="/about.html" class="active">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>About Jacket Check</h1>
+
+    <h2>Why I made this</h2>
+    <p>Weather apps give you numbers like "48°F, 60% rain," which doesn't always tell you what to wear. Jacket Check turns the forecast into simple clothing advice so you—or your kids—know what to put on before heading outside.</p>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li>Type a city on the Home or Weather page and hit Search. (For common names, add the state, like "Springfield, Illinois".)</li>
+      <li>See what to wear today and for the next three days.</li>
+      <li>Click "Save this city" to keep it in your list for quick checks later.</li>
+    </ol>
+
+    <h2>How we pick your outfit</h2>
+    <table>
+      <tr><th>Temperature</th><th>What to wear</th></tr>
+      <tr><td>Below 40°F</td><td>Winter coat</td></tr>
+      <tr><td>40–54°F</td><td>Jacket</td></tr>
+      <tr><td>55–64°F</td><td>Hoodie</td></tr>
+      <tr><td>65°F and up</td><td>T-shirt</td></tr>
+      <tr><td>50% rain chance or higher</td><td>Add an umbrella</td></tr>
+    </table>
+
+    <h2>Where the info comes from</h2>
+    <p>Weather forecasts come from <a href="https://open-meteo.com/">Open-Meteo</a>. Your saved cities are stored in Supabase using a random ID saved in your browser, so you don't need to sign up or log in.</p>
+  </main>
+
+  <footer>Jacket Check by Nathan Han &middot; Weather data from <a href="https://open-meteo.com/">Open-Meteo</a></footer>
+</body>
+</html>

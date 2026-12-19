@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jacket Check</title>
+  <link rel="icon" href="/img/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="/" class="brand">Jacket Check</a>
+    <nav>
+      <a href="/" class="active">Home</a>
+      <a href="/weather.html">Weather</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Know what to wear before you head out.</h1>
+    <p class="intro">Skip the confusing weather numbers. Just type in your city to see if you need a jacket, an umbrella, or just a T-shirt.</p>
+    
+    <form action="/weather.html" method="GET">
+      <input type="text" name="city" placeholder="Type a city (like College Park)" required>
+      <button type="submit">Check what to wear</button>
+    </form>
+  </main>
+
+  <footer>
+    Jacket Check by Nathan Han &middot; Weather data from <a href="https://open-meteo.com/">Open-Meteo</a>
+  </footer>
+
+</body>
+</html>

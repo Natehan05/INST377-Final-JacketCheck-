@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather · Jacket Check</title>
+  <link rel="icon" href="/img/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Instrument+Sans:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Jacket Check</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/weather.html" class="active">Weather</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <form onsubmit="searchCity(); return false;">
+      <input id="city-input" placeholder="Enter a city, e.g. College Park" required />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="box">
+      <p id="place"></p>
+      <h1 id="advice">Search for a city to get started</h1>
+      <p id="current"></p>
+      <button onclick="saveCity()">Save this city</button>
+    </div>
+
+    <div id="days" class="days"></div>
+
+    <div class="grid">
+      <div class="box">
+        <h2>3-day temperatures</h2>
+        <canvas id="chart"></canvas>
+      </div>
+      <div class="box">
+        <h2>Map</h2>
+        <div id="map"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>My saved cities</h2>
+      <div id="saved-cities">None yet.</div>
+    </div>
+  </main>
+
+  <footer>Jacket Check by Nathan Han &middot; Weather data from <a href="https://open-meteo.com/">Open-Meteo</a></footer>
+  <!-- Library 1: Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <!-- Library 2: Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="weather.js" defer></script>
+</body>
+</html>
