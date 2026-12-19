@@ -1,4 +1,3 @@
-// picks what to wear based on the temperature and the chance of rain
 function getAdvice(temp, rain) {
   let advice = '';
 
