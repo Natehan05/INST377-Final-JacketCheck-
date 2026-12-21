@@ -7,8 +7,11 @@ const app = express();
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
 const getJson = (url) => fetch(url).then((r) => r.json());
 
-app.use(express.json(), express.static('public'));
+app.use(express.json(), express.static(__dirname + '/public'));
 
+app.get('/', (req, res) => {
+  res.sendFile('public/index.html', { root: __dirname });
+});
 app.get('/forecast', async (req, res) => {
   const { city } = req.query;
   const { results } = await getJson(

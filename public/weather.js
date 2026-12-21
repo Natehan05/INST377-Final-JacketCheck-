@@ -1,4 +1,3 @@
-// make a random id for this browser so we can save cities without logging in
 let deviceId = localStorage.getItem('deviceId');
 if (!deviceId) {
   deviceId = crypto.randomUUID();
@@ -9,7 +8,6 @@ let currentCity = '';
 let chart;
 let marker;
 
-// set up the map (Leaflet), starts on College Park
 const map = L.map('map').setView([38.98, -76.94], 9);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; OpenStreetMap contributors',
@@ -32,8 +30,6 @@ async function loadForecast(city) {
         document.getElementById('advice').innerHTML = data.message;
         return;
       }
-
-      // keep the state with the name so "Springfield" finds the right one later
       if (data.state) {
         currentCity = data.name + ', ' + data.state;
       } else {
@@ -57,8 +53,6 @@ async function loadForecast(city) {
           </div>`;
       }
       document.getElementById('days').innerHTML = cards;
-
-      // bar chart of highs and lows (Chart.js)
       const highs = [];
       const lows = [];
       for (let i = 0; i < 3; i++) {
@@ -80,7 +74,6 @@ async function loadForecast(city) {
         },
       });
 
-      // move the map to the city
       if (marker) {
         marker.remove();
       }
@@ -117,6 +110,8 @@ async function saveCity() {
     return;
   }
 
+
+
   await fetch('/city', {
     method: 'POST',
     body: JSON.stringify({
@@ -133,8 +128,6 @@ async function saveCity() {
 
 window.onload = () => {
   loadSavedCities();
-
-  // if they searched on the home page, the city is in the url
   const params = new URLSearchParams(window.location.search);
   const city = params.get('city');
   if (city) {
